@@ -1,0 +1,11 @@
+name: frp-client
+services:
+  frp-client:
+    # 官方推荐镜像源（snowdreamtech 维护的镜像非常稳定且更新极快）
+    image: snowdreamtech/frpc:latest
+    restart: always
+    # 使用 host 网络模式（最省心，能直接穿透访问宿主机上的所有端口）
+    network_mode: "host"
+    volumes:
+      # 将本地的配置文件挂载到容器内部
+      - ./config/frpc.toml:/etc/frp/frpc.toml
